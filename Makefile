@@ -5,17 +5,12 @@ CXXFLAGS = -w -std=c++11  # Host compiler flags (passed through -Xcompiler)
 
 # Source files
 SRCS = gddr_reverseengineering.cu \
-       RFM_Covertchannel_receiver_with_physidech.cu \
-       RFM_Covertchannel_sender_with_physidech.cu \
 	   LastPagesEvaluaiton.cu \
 	   RFM_leakage.cu \
-	   slow_down.cu \
 	   bankprofiler.cu
 
 # Executables (one for each source file)
 TARGETS = gddr_reverseengineering \
-          RFM_Covertchannel_receiver_with_physidech \
-          RFM_Covertchannel_sender_with_physidech \
 		  LastPagesEvaluaiton \
 		  RFM_leakage \
 		  slow_down \
