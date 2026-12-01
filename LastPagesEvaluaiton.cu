@@ -328,7 +328,8 @@ int main(int argc, char *argv[])
     }
     receiver_page = addresses[addresses.size()-1];
     receiver = receiver_page;
-    sender = addresses[addresses.size()-2];
+    sender = receiver_page; // [4080] was addresses[addresses.size()-2]. Same page for both addresses,
+                            // so the block numbers printed here can be given to RFM_leakage.
     // Convert the second argument to an integer
     
 
@@ -395,20 +396,32 @@ int main(int argc, char *argv[])
     return 0; */
 
 
+    double conflictThreshold = 680; // default to 680 if not specified otherwise
+    int referenceBlock       = 0;   // default to 0 if not specified otherwise
 
+    if (argc > 1) 
+    {
+        conflictThreshold = atof(argv[1]);
+    }
+    if (argc > 2)
+    {
+        referenceBlock = atoi(argv[2]);
+    }
+    FILE* conflictFile = fopen("conflict_times.txt","w");        // [4080] every pair time, for the Figure 4 histogram
     vector <int> Rowcollisions;
     for(int i=0; i<16384;i++)
     {
-        double time = MeasureAccessTime(receiver + 0*32,sender+i*32,timesDev,timesHost,dummyHost,dummyDev);
-        //printf("%f\n",time);
-        if(time > 750.0)
+        double time = MeasureAccessTime(receiver + referenceBlock*32,sender+i*32,timesDev,timesHost,dummyHost,dummyDev);
+        fprintf(conflictFile,"%d %f\n",i,time); // [4080]
+        if(time > conflictThreshold) // [4080] was 750.0
         {
             //printf("%d\n",i);
             Rowcollisions.push_back(i);
         }
             
     }
-   // return 0;  
+    fclose(conflictFile); // [4080]
+    FILE* rfmFile = fopen("rfm_times.txt","w"); // [4080] mean probe time per same-bank block
    
     
 
@@ -421,7 +434,7 @@ int main(int argc, char *argv[])
         for(int ix=0; ix<NUM_STREAMS; ix++)
         {
             cudaStreamCreate(&streams[ix]); 
-            Communication<<<2-ix,1,0,streams[ix]>>>(receiver + 0*32 ,
+            Communication<<<2-ix,1,0,streams[ix]>>>(receiver + referenceBlock*32 ,
                                                      sender + Rowcollisions[i]*32,
                                                      dummy,
                                                      times,
@@ -442,7 +455,7 @@ int main(int argc, char *argv[])
         }
         
         sum = sum/350.0;
-        //printf("%d %f\n",Rowcollisions[i],sum);
+        fprintf(rfmFile,"%d %f\n",Rowcollisions[i],sum); // [4080]
         if(sum>3000.0)
             printf("%d\n",Rowcollisions[i]);
         //fclose(fptr);
@@ -452,6 +465,7 @@ int main(int argc, char *argv[])
     }
     
 
+    fclose(rfmFile); // [4080]
     cudaDeviceReset();
     return 0;
 

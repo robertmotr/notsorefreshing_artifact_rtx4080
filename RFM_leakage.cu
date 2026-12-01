@@ -33,6 +33,9 @@ inline void gpuAssert(cudaError_t code, const char *file, int line, bool abort=t
 
 #define TimeElements 1000
 #define NUM_Elems_CacheBlock 32
+#ifndef HammerIterations
+#define HammerIterations 1000 // [4080] was the constant 1000 in kernel B's loop; build with -DHammerIterations=5000
+#endif                        //        to keep B running for about 200 samples, as in the paper's Figure 5(c)
 static uint32_t* pages_2MB;
 
 
@@ -107,7 +110,7 @@ __global__ void RFM_Timing(volatile uint32_t* BaseAddress,
         }
         *dummyVar += end - start;  */ 
         //#pragma unroll 1
-        for(int k=0; k <1000; k++)
+        for(int k=0; k <HammerIterations; k++)
         {    
             asm volatile ("ld.volatile.global.u32 %0, [%1];" : "=r"(temp) : "l"(SecondaryAddress));
             
@@ -201,7 +204,7 @@ int main(int argc, char *argv[])
     int secondary = atoi(argv[2]);
 
     vector <uint32_t*> addresses;
-    /* while(1)
+    while(1) // [4080] this loop and the two statements after it (the paper's Algorithm 1) were commented out
     {
         uint32_t* temp;
         cudaError_t err = (cudaMalloc((void **)&temp,PAGE_SIZE));
@@ -220,8 +223,9 @@ int main(int argc, char *argv[])
         cudaFree(addresses[i]);
     }
     
-    pages_2MB = addresses[addresses.size()-1]; */
-    gpuErrchk(cudaMalloc((void **) &pages_2MB,PAGE_SIZE));
+    pages_2MB = addresses[addresses.size()-1];
+    // [4080] was: gpuErrchk(cudaMalloc((void **) &pages_2MB,PAGE_SIZE));
+    //        The last page is the page LastPagesEvaluaiton scans. With the plain cudaMalloc its block numbers did not carry over.
     uint32_t* f = &pages_2MB[first*32];
     uint32_t* s = &pages_2MB[secondary*32];
 

@@ -1,31 +1,19 @@
-# Compiler and flags
-NVCC = nvcc
-NVCCFLAGS = -w -std=c++14 -g -arch=sm_89 -Xptxas -dlcm=cg -O0  # Device compiler flags
-CXXFLAGS = -w -std=c++11  # Host compiler flags (passed through -Xcompiler)
+NVCC ?= /usr/local/cuda/bin/nvcc
 
-# Source files
-SRCS = gddr_reverseengineering.cu \
-	   LastPagesEvaluaiton.cu \
-	   RFM_leakage.cu \
-	   bankprofiler.cu
+# The artifact's own flags. -dlcm=cg turns the L1 cache off (paper, section 3.2). -I. finds definitions.h.
+NVCCFLAGS = -w -std=c++14 -g -arch=sm_89 -Xptxas -dlcm=cg -O0 -I.
 
-# Executables (one for each source file)
-TARGETS = gddr_reverseengineering \
-		  LastPagesEvaluaiton \
-		  RFM_leakage \
-		  slow_down \
-		  bankprofiler 
+HAMMER_ITERATIONS ?= 5000
 
-# Default rule
-all: $(TARGETS)
+all: LastPagesEvaluaiton RFM_leakage
 
-# Compile each source file into its executable
-$(TARGETS): %: %.cu
+LastPagesEvaluaiton: LastPagesEvaluaiton.cu ./definitions.h
 	$(NVCC) $(NVCCFLAGS) $< -o $@
 
-# Clean up build artifacts
-clean:
-	rm -f $(TARGETS)
+RFM_leakage: RFM_leakage.cu
+	$(NVCC) $(NVCCFLAGS) -DHammerIterations=$(HAMMER_ITERATIONS) $< -o $@
 
-# Phony targets
+clean:
+	rm -f LastPagesEvaluaiton RFM_leakage
+
 .PHONY: all clean
