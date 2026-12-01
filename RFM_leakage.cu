@@ -5,23 +5,23 @@
 #include <stdbool.h>
 #include <cuda_profiler_api.h>
 #include <vector>
-#include <map>
 #include <bits/stdc++.h> 
 
-
 #define PAGE_SIZE (MB(2))
-
 #define GB(X) ((unsigned long)((X)*1024L*1024L*1024L))
 #define MB(X) ((X)*1024L*1024L)
 #define KB(X) ((X)*1024L)
-
 #define warpSz 32 //*modified*
 #define GPU_L2_CACHE_LINE_SIZE 128
-
-
+#define TimeElements 1000
+#define NUM_Elems_CacheBlock 32
+#ifndef HammerIterations
+#define HammerIterations 1000 // [4080] was the constant 1000 in kernel B's loop; build with -DHammerIterations=5000
+#endif                        //        to keep B running for about 200 samples, as in the paper's Figure 5(c)
+#define gpuErrchk(ans) { gpuAssert((ans), __FILE__, __LINE__); }
+static uint32_t* pages_2MB;
 using namespace std;
 
-#define gpuErrchk(ans) { gpuAssert((ans), __FILE__, __LINE__); }
 inline void gpuAssert(cudaError_t code, const char *file, int line, bool abort=true)
 {
         if (code != cudaSuccess)
@@ -31,59 +31,30 @@ inline void gpuAssert(cudaError_t code, const char *file, int line, bool abort=t
         }
 }
 
-#define TimeElements 1000
-#define NUM_Elems_CacheBlock 32
-#ifndef HammerIterations
-#define HammerIterations 1000 // [4080] was the constant 1000 in kernel B's loop; build with -DHammerIterations=5000
-#endif                        //        to keep B running for about 200 samples, as in the paper's Figure 5(c)
-static uint32_t* pages_2MB;
-
-
-__device__ uint get_smid(void) {
-
+__device__ uint get_smid(void) 
+{
      uint ret;
-
      asm("mov.u32 %0, %smid;" : "=r"(ret) );
-
      return ret;
-
 }
-
 
 __global__ void RFM_Timing(volatile uint32_t* BaseAddress,
                            volatile uint32_t* SecondaryAddress,
                            uint32_t* dummyVar,
                            uint32_t* times)
 {
-
-    
-
     if(blockIdx.x == 0)
     {   
         uint32_t start,end;
         uint32_t start1,end1;
         uint32_t temp=0;
         uint32_t dummySumReceiver=0;
-        // start1 = clock64();
-        //asm volatile("mov.u32 %0, %%clock;" : "=r"(start1));
         #pragma unroll 1
         for(int loopVar=0; loopVar<TimeElements;loopVar++)
         {
-            /* start = clock64();
-            end = start;
-            while(end - start < 7500)
-            {
-                end = clock64();
-            }
-            *dummyVar += end - start;   */
-            //__threadfence();
-            
-            
-            //asm volatile ("membar.gl;");
             asm volatile("mov.u32 %0, %%clock;" : "=r"(start));
             asm volatile ("ld.volatile.global.u32 %0, [%1];" : "=r"(temp) : "l"(BaseAddress)); 
             dummySumReceiver += temp;
-            //asm volatile ("membar.gl;");
             asm volatile("mov.u32 %0, %%clock;" : "=r"(end));
             
             times[loopVar] = (end - start);
@@ -91,78 +62,20 @@ __global__ void RFM_Timing(volatile uint32_t* BaseAddress,
             asm volatile("discard.global.L2 [%0], 128;" : "+l"(BaseAddress));            
         }
         *dummyVar += dummySumReceiver;
-        //end1 = clock64();
-
-        //asm volatile("mov.u32 %0, %%clock;" : "=r"(end1));
-        //printf("total time: %d\n",end1-start1);
-        //*dummyVar = end1 - start1;
-        
     }
     else
     { 
         int temp;
         uint64_t start,end;
-        /* start = clock64();
-        end = start;
-        while(end - start < 5000 )
-        {
-            end = clock64();
-        }
-        *dummyVar += end - start;  */ 
-        //#pragma unroll 1
         for(int k=0; k <HammerIterations; k++)
         {    
             asm volatile ("ld.volatile.global.u32 %0, [%1];" : "=r"(temp) : "l"(SecondaryAddress));
             
             asm volatile ("discard.global.L2 [%0], 128;" : "+l"(SecondaryAddress));
             
-        }
-        /* start = clock64();
-        end = start;
-        while(end - start < 5000 )
-        {
-            end = clock64();
-        }
-        *dummyVar += end - start; 
-        for(int k=0; k <10; k++)
-        {    
-            asm volatile ("ld.volatile.global.u32 %0, [%1];" : "=r"(temp) : "l"(SecondaryAddress)); 
-            
-            asm volatile ("discard.global.L2 [%0], 128;" : "+l"(SecondaryAddress));
-            
-        }
-        start = clock64();
-        end = start;
-        while(end - start < 5000 )
-        {
-            end = clock64();
-        }
-        *dummyVar += end - start; 
-        for(int k=0; k <10; k++)
-        {    
-            asm volatile ("ld.volatile.global.u32 %0, [%1];" : "=r"(temp) : "l"(SecondaryAddress)); 
-            
-            asm volatile ("discard.global.L2 [%0], 128;" : "+l"(SecondaryAddress));
-            
-        }
-        start = clock64();
-        end = start;
-        while(end - start < 5000 )
-        {
-            end = clock64();
-        }
-        *dummyVar += end - start; 
-        for(int k=0; k <10; k++)
-        {    
-            asm volatile ("ld.volatile.global.u32 %0, [%1];" : "=r"(temp) : "l"(SecondaryAddress)); 
-            
-            asm volatile ("discard.global.L2 [%0], 128;" : "+l"(SecondaryAddress));
-            
-        } */
-                
+        }                
     }
 }
-
 
 int main(int argc, char *argv[])
 {
@@ -186,8 +99,6 @@ int main(int argc, char *argv[])
     }
 
     std::cout << "GPU Clock Frequency: " << clockRateKHz / 1000.0 << " MHz" << std::endl;
-
-
 
     uint32_t* dummy;
     uint32_t* dummy_host;
@@ -229,20 +140,16 @@ int main(int argc, char *argv[])
     uint32_t* f = &pages_2MB[first*32];
     uint32_t* s = &pages_2MB[secondary*32];
 
-   
     gpuErrchk(cudaMalloc((void **) &dummy,sizeof(uint32_t)));
     gpuErrchk(cudaMalloc((void **) &times,TimeElements*sizeof(uint32_t)));
     dummy_host = (uint32_t*) malloc(sizeof(uint32_t));
     times_host = (uint32_t*) malloc(TimeElements*sizeof(uint32_t));
-    
-
-    
+        
     RFM_Timing<<<2,1>>>(f,
                         s,
                         dummy,
                         times);
-    
-    
+
     cudaDeviceSynchronize();
     gpuErrchk(cudaMemcpy(times_host,times,TimeElements*sizeof(uint32_t),cudaMemcpyDeviceToHost));
     gpuErrchk(cudaMemcpy(dummy_host,dummy,sizeof(uint32_t), cudaMemcpyDeviceToHost));
@@ -258,6 +165,4 @@ int main(int argc, char *argv[])
     
     cudaDeviceReset();
     return 0;
-
-    
 }
