@@ -1,31 +1,41 @@
-# GDDR_Attacks
-Reverse engineering: run ./gddr_reverseengineering code. For Geforce 3070, change the Threshold value.
+# Reproducing the paper's RFM detection on an RTX 4080 without sudo
 
-   -Requirements: use the Driver_Change folder to update the driver in order to get the physical address
-                  driver_install.sh is the file that installs driver. You need to create a configuration file in /etc/modprobe.d/ with the following test in it: options nvidia NVreg_OpenRmEnableUnsupportedGpus=1. Please check this link: https://us.download.nvidia.com/XFree86/Linux-x86_64/515.43.04/README/kernel_open.html. purge_nvidia.sh is the file that removes the nvidia driver from the machine.
+## Short version
 
-The following attacks requires NVIDIA MPS to run: use the nvidia-cuda-mps-control -d command to run it. To stop already running MPS, use echo quit | nvidia-cuda-mps-control.
+1. `LastPagesEvaluaiton` finds the blocks that share a DRAM bank with block 0, then hammers each one while timing block 0.
+2. `RFM_leakage <timed block> <hammered block>` records the 1000 access times that Figure 5 plots.
 
-Covert channel: run RFM_Covertchannel_with_physidech.py code to send the random message, and then run covertchannelevaluation.py to measure error rate. This covert channel works on GeForce RTX 4060.
+On the 4080 both needed small changes. With them, Figure 4 and all three panels of Figure 5 come out as in the paper.
 
-Slow-down attack: run ./slow_down code to start slower code. Then run the other benchmark. In our code, we used blender benchmark in phoronix-test-suite. You can look at it at https://openbenchmarking.org/tests. Download phoronix-test-suite from https://github.com/phoronix-test-suite/phoronix-test-suite, then run ./phoronix-test-suite benchmark blender. 
+## What the paper does
 
-Covert channel and slow-down attacks are on GeForce RTX 4060. We need modifications to adjust it to other GeForce GPUs.
+A "block" is a 128-byte cache line; a 2 MB page has 16384 of them. All times are GPU clock cycles (2505 MHz here).
 
-Side channel attacks:
- 
- Proof-of-concept on GeForce RTX 4060: (with MPS)
+| Step | Paper | Program | What is measured |
+|---|---|---|---|
+| 1 | section 3.3, Figure 4 | `LastPagesEvaluaiton` (kernel `CompareTwoAddrs`) | Load block 0 and block i back to back, 250 times, keep the fastest. A slower pair means same bank, different row. |
+| 2 | section 3.4, Observation 3 | `LastPagesEvaluaiton` (kernel `Communication`) | A second kernel loads and discards one such block 100000 times. Block 0's mean access time above 3000 cycles is what the paper calls RFM blocking. |
+| 3 | section 3.4, Figure 5 | `RFM_leakage` (kernel `RFM_Timing`) | Block 0's access time, 1000 samples, while a second kernel hammers a chosen block. |
 
- Blender 3D object fingerprinting: run sidechannelautomatic.py code. It automatically runs memory bank profiler code and starts rendering blender objects, after collecting samples for each of the blender, it runs memorygram.py code to produce memorygrams and then deletes the CSV files. The reason to delete CSV files is that they take up huge storage. 
- For this attack, the requirements are 1) you need to install blender on your system and 2) start MPS before you run this attack (nvidia-cuda-mps-control -d) 
+The paper's Algorithm 1 (take the last free 2 MB page) replaces it, and that is what the two programs above use.
 
-Proof-of-concept on Jetson Oring AGX 64GB: (without MPS, jetson doesn't support MPS)
+## Steps
 
-   You need to go to the AtacksOnJetson folder. 3 Attacks are in different folders. For Spec benchmark fingerprinting, you need to run ./specfingerprint.sh
+Run these on the lab machine, in this folder. Both programs take all free GPU memory for about a second, so check `who` and `nvidia-smi` first.
 
-   For Web and Video Fingerprinting attacks, you need to run ./timeseriesdatacollection_web and ./timeseriesdatacollection_video codes, respectively.
+```
+make            # builds LastPagesEvaluaiton and RFM_leakage with the artifact's flags
+./run.sh 680    # 680 = conflict threshold; takes under a minute; writes results/
+```
 
-   The codes will collect the data in CSV files.
+`run.sh` does this:
 
+```
+./LastPagesEvaluaiton 680     # steps 1 and 2: conflict_times.txt, rfm_times.txt, blocking blocks on stdout
+./RFM_leakage 0 8000          # Figure 5(a): a block in another bank
+./RFM_leakage 0 5890          # Figure 5(b): first block of rfm_times.txt below 3000
+./RFM_leakage 0 6016          # Figure 5(c): first block of rfm_times.txt above 3000
+python3 plot_figures.py results 680
+```
 
-NOTE: Although it requires root access to start MPS, on default, non-root users can start MPS without root privilege.
+Choosing the threshold: open `results/fig4_access_times.png` and take any value in the gap. Here ordinary pairs took 584 to 665 cycles and the conflicting ones 695 to 705. `run.sh` prints how many blocks it found; the 4080 gives 48 conflicting, 24 of them blocking.
