@@ -2,11 +2,11 @@ GPU Clock Frequency: 2505 MHz
 page: physical address 0x3e8400000, 2097152 bytes physically consecutive from there
 Group 0: timed block 0, 512 blocks, L2 slices 1, banks 16
 Group 1: timed block 2, 512 blocks, L2 slices 1, banks 16
-Group 2: timed block 8, 511 blocks, L2 slices 1, banks 16
+Group 2: timed block 8, 512 blocks, L2 slices 1, banks 16
 Group 3: timed block 10, 512 blocks, L2 slices 1, banks 16
 Group 4: timed block 16, 512 blocks, L2 slices 1, banks 16
 Group 5: timed block 18, 512 blocks, L2 slices 1, banks 16
-Group 6: timed block 24, 511 blocks, L2 slices 1, banks 16
+Group 6: timed block 24, 512 blocks, L2 slices 1, banks 16
 Group 7: timed block 26, 512 blocks, L2 slices 1, banks 16
 Group 8: timed block 32, 512 blocks, L2 slices 1, banks 16
 Group 9: timed block 34, 512 blocks, L2 slices 1, banks 16
@@ -32,5 +32,3 @@ Group 28: timed block 176, 512 blocks, L2 slices 1, banks 16
 Group 29: timed block 178, 512 blocks, L2 slices 1, banks 16
 Group 30: timed block 184, 512 blocks, L2 slices 1, banks 16
 Group 31: timed block 186, 512 blocks, L2 slices 1, banks 16
-Group 32: timed block 11937, 1 blocks, L2 slices 1, banks 1
-Group 33: timed block 11989, 1 blocks, L2 slices 1, banks 1

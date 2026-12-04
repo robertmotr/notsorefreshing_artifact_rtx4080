@@ -1,7 +1,7 @@
 GPU Clock Frequency: 2505 MHz
 Group 0: timed block 0, 512 blocks
 Group 1: timed block 2, 512 blocks
-Group 2: timed block 8, 511 blocks
+Group 2: timed block 8, 512 blocks
 Group 3: timed block 10, 512 blocks
 Group 4: timed block 16, 512 blocks
 Group 5: timed block 18, 512 blocks
@@ -31,4 +31,3 @@ Group 28: timed block 176, 512 blocks
 Group 29: timed block 178, 512 blocks
 Group 30: timed block 184, 512 blocks
 Group 31: timed block 186, 512 blocks
-Group 32: timed block 11937, 1 blocks
