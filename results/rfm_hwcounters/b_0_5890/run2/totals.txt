@@ -1,0 +1,17 @@
+41469 snapshots over 6.478 ms, 156 ns apart on average; 8 incomplete
+
+ltc1s2:ltc2pm_ltc_lts_rd_requests_received   total
+  signal                                                            FBP 0
+  clock cycles                                                   13894537
+  ltc1s2.ltc2pm_ltc_lts_rd_requests_received                         1000
+
+fbpa0s1:0x7   total
+  signal                                                            FBP 0
+  clock cycles                                                   13894537
+  fbpa0s1.fbpa02pm_fb_rdbankq_vc0_ch0_empty_subp1_subpmux        13838955
+  fbpa0s1.fbpa02pm_fb_rdbankq_vc1_ch0_empty_subp1_subpmux        13894537
+  fbpa0s1.fbpa02pm_fb_rdbankq_vc2_ch0_empty_subp1_subpmux        13894537
+  fbpa0s1.fbpa02pm_fb_rdbankq_vc0_ch1_empty_subp1_subpmux        13894533
+  fbpa0s1.fbpa02pm_fb_rdbankq_vc1_ch1_empty_subp1_subpmux        13894537
+  fbpa0s1.fbpa02pm_fb_rdbankq_vc2_ch1_empty_subp1_subpmux        13894537
+  fbpa0s1.fbpa02pm_fb_write_bankq_idle_subp1_subpmux             13893514

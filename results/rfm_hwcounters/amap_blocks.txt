@@ -1,0 +1,251 @@
+card layout, as the driver reports it
+  LTCs 8 (mask 0xff), slices per LTC 4
+  FBPA mask 0xf, two FBPAs per FBP 0, balanced LTC 0
+  DRAM page size 8192, pseudo channels 2
+  RAM type 18, RAM size 16376 MiB
+  assumed, not asked (see amap_lib.cpp): banks 16, ECC 0
+
+0x3e8400000
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16004, column 128
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 16, beat 0, pin 0
+  L2 path                 slice 2, line 0x3e8400, sector mask 0x1
+
+0x3e84b8100
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16004, column 512
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 64, beat 0, pin 0
+  L2 path                 slice 0, line 0x3e84b8, sector mask 0x1
+
+0x3e84b8180
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16004, column 544
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 68, beat 0, pin 0
+  L2 path                 slice 0, line 0x3e84b9, sector mask 0x10
+
+0x3e84b8300
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16004, column 576
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 72, beat 0, pin 0
+  L2 path                 slice 0, line 0x3e84ba, sector mask 0x1
+
+0x3e84b8380
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16004, column 608
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 76, beat 0, pin 0
+  L2 path                 slice 0, line 0x3e84bb, sector mask 0x10
+
+0x3e84bb100
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16004, column 768
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 96, beat 0, pin 0
+  L2 path                 slice 0, line 0x3e84bc, sector mask 0x1
+
+0x3e84bb180
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16004, column 800
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 100, beat 0, pin 0
+  L2 path                 slice 0, line 0x3e84bd, sector mask 0x10
+
+0x3e84bb300
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16004, column 832
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 104, beat 0, pin 0
+  L2 path                 slice 0, line 0x3e84be, sector mask 0x1
+
+0x3e84bb380
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16004, column 864
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 108, beat 0, pin 0
+  L2 path                 slice 0, line 0x3e84bf, sector mask 0x10
+
+0x3e84bc000
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16004, column 640
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 80, beat 0, pin 0
+  L2 path                 slice 2, line 0x3e84b8, sector mask 0x1
+
+0x3e84bc080
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16004, column 672
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 84, beat 0, pin 0
+  L2 path                 slice 2, line 0x3e84b9, sector mask 0x10
+
+0x3e84bc200
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16004, column 704
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 88, beat 0, pin 0
+  L2 path                 slice 2, line 0x3e84ba, sector mask 0x1
+
+0x3e84bc280
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16004, column 736
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 92, beat 0, pin 0
+  L2 path                 slice 2, line 0x3e84bb, sector mask 0x10
+
+0x3e84bf000
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16004, column 896
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 112, beat 0, pin 0
+  L2 path                 slice 2, line 0x3e84bc, sector mask 0x1
+
+0x3e84bf080
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16004, column 928
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 116, beat 0, pin 0
+  L2 path                 slice 2, line 0x3e84bd, sector mask 0x10
+
+0x3e84bf200
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16004, column 960
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 120, beat 0, pin 0
+  L2 path                 slice 2, line 0x3e84be, sector mask 0x1
+
+0x3e84bf280
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16004, column 992
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 124, beat 0, pin 0
+  L2 path                 slice 2, line 0x3e84bf, sector mask 0x10
+
+0x3e8551500
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 384
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 48, beat 0, pin 0
+  L2 path                 slice 2, line 0x3e8554, sector mask 0x1
+
+0x3e8551580
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 416
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 52, beat 0, pin 0
+  L2 path                 slice 2, line 0x3e8555, sector mask 0x10
+
+0x3e8551700
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 448
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 56, beat 0, pin 0
+  L2 path                 slice 2, line 0x3e8556, sector mask 0x1
+
+0x3e8551780
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 480
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 60, beat 0, pin 0
+  L2 path                 slice 2, line 0x3e8557, sector mask 0x10
+
+0x3e8552500
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 128
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 16, beat 0, pin 0
+  L2 path                 slice 2, line 0x3e8550, sector mask 0x1
+
+0x3e8552580
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 160
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 20, beat 0, pin 0
+  L2 path                 slice 2, line 0x3e8551, sector mask 0x10
+
+0x3e8552700
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 192
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 24, beat 0, pin 0
+  L2 path                 slice 2, line 0x3e8552, sector mask 0x1
+
+0x3e8552780
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 224
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 28, beat 0, pin 0
+  L2 path                 slice 2, line 0x3e8553, sector mask 0x10
+
+0x3e8555400
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 256
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 32, beat 0, pin 0
+  L2 path                 slice 0, line 0x3e8554, sector mask 0x1
+
+0x3e8555480
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 288
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 36, beat 0, pin 0
+  L2 path                 slice 0, line 0x3e8555, sector mask 0x10
+
+0x3e8555600
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 320
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 40, beat 0, pin 0
+  L2 path                 slice 0, line 0x3e8556, sector mask 0x1
+
+0x3e8555680
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 352
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 44, beat 0, pin 0
+  L2 path                 slice 0, line 0x3e8557, sector mask 0x10
+
+0x3e8556400
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 0
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 0, beat 0, pin 0
+  L2 path                 slice 0, line 0x3e8550, sector mask 0x1
+
+0x3e8556480
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 32
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 4, beat 0, pin 0
+  L2 path                 slice 0, line 0x3e8551, sector mask 0x10
+
+0x3e8556600
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 64
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 8, beat 0, pin 0
+  L2 path                 slice 0, line 0x3e8552, sector mask 0x1
+
+0x3e8556680
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 96
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 12, beat 0, pin 0
+  L2 path                 slice 0, line 0x3e8553, sector mask 0x10
+
+0x3e85e9400
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 768
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 96, beat 0, pin 0
+  L2 path                 slice 0, line 0x3e85ec, sector mask 0x1
+
+0x3e85e9480
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 800
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 100, beat 0, pin 0
+  L2 path                 slice 0, line 0x3e85ed, sector mask 0x10
+
+0x3e85e9600
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 832
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 104, beat 0, pin 0
+  L2 path                 slice 0, line 0x3e85ee, sector mask 0x1
+
+0x3e85e9680
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 864
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 108, beat 0, pin 0
+  L2 path                 slice 0, line 0x3e85ef, sector mask 0x10
+
+0x3e85ea400
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 512
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 64, beat 0, pin 0
+  L2 path                 slice 0, line 0x3e85e8, sector mask 0x1
+
+0x3e85ea480
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 544
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 68, beat 0, pin 0
+  L2 path                 slice 0, line 0x3e85e9, sector mask 0x10
+
+0x3e85ea600
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 576
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 72, beat 0, pin 0
+  L2 path                 slice 0, line 0x3e85ea, sector mask 0x1
+
+0x3e85ea680
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 608
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 76, beat 0, pin 0
+  L2 path                 slice 0, line 0x3e85eb, sector mask 0x10
+
+0x3e85ed500
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 896
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 112, beat 0, pin 0
+  L2 path                 slice 2, line 0x3e85ec, sector mask 0x1
+
+0x3e85ed580
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 928
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 116, beat 0, pin 0
+  L2 path                 slice 2, line 0x3e85ed, sector mask 0x10
+
+0x3e85ed700
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 960
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 120, beat 0, pin 0
+  L2 path                 slice 2, line 0x3e85ee, sector mask 0x1
+
+0x3e85ed780
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 992
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 124, beat 0, pin 0
+  L2 path                 slice 2, line 0x3e85ef, sector mask 0x10
+
+0x3e85ee500
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 640
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 80, beat 0, pin 0
+  L2 path                 slice 2, line 0x3e85e8, sector mask 0x1
+
+0x3e85ee580
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 672
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 84, beat 0, pin 0
+  L2 path                 slice 2, line 0x3e85e9, sector mask 0x10
+
+0x3e85ee700
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 704
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 88, beat 0, pin 0
+  L2 path                 slice 2, line 0x3e85ea, sector mask 0x1
+
+0x3e85ee780
+  DRAM, amaplib numbers   LTC 1, subpartition 1, pseudo channel 0, bank 0, row 16005, column 736
+  DRAM, hardware numbers  LTC 1, FBPA 0, subpartition 1, burst 92, beat 0, pin 0
+  L2 path                 slice 2, line 0x3e85eb, sector mask 0x10

@@ -1,2 +1,5 @@
-LastPagesEvaluaiton
-RFM_leakage
+# The built programs. The leading / keeps results/stall_groups and results/stall_groups_amap out of this.
+/LastPagesEvaluaiton
+/RFM_leakage
+/stall_groups
+/stall_groups_amap

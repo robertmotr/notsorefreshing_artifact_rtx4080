@@ -1,5 +1,5 @@
 # Draws the paper's Figure 4 and Figure 5 and the per-block hammer result from the files run.sh wrote.
-# Usage: python3 plot_figures.py [results folder] [conflict threshold]
+# Usage: python3 plot_figures.py [results folder, default results/rfm] [conflict threshold, default 655]
 import glob
 import os
 import sys
@@ -9,8 +9,8 @@ import matplotlib
 matplotlib.use("Agg")  # only writes PNG files, so no display is needed
 import matplotlib.pyplot as plt
 
-folder = sys.argv[1] if len(sys.argv) > 1 else "results"
-threshold = float(sys.argv[2]) if len(sys.argv) > 2 else 680.0
+folder = sys.argv[1] if len(sys.argv) > 1 else "results/rfm"
+threshold = float(sys.argv[2]) if len(sys.argv) > 2 else 655.0
 
 BLUE, TEXT, GREY = "#257de0", "#191919", "#666666"
 plt.rcParams.update({"axes.edgecolor": GREY, "axes.labelcolor": TEXT, "text.color": TEXT,

@@ -1,0 +1,36 @@
+GPU Clock Frequency: 2505 MHz
+page: physical address 0x3e8400000, 2097152 bytes physically consecutive from there
+Group 0: timed block 0, 512 blocks, L2 slices 1, banks 16
+Group 1: timed block 2, 512 blocks, L2 slices 1, banks 16
+Group 2: timed block 8, 511 blocks, L2 slices 1, banks 16
+Group 3: timed block 10, 512 blocks, L2 slices 1, banks 16
+Group 4: timed block 16, 512 blocks, L2 slices 1, banks 16
+Group 5: timed block 18, 512 blocks, L2 slices 1, banks 16
+Group 6: timed block 24, 511 blocks, L2 slices 1, banks 16
+Group 7: timed block 26, 512 blocks, L2 slices 1, banks 16
+Group 8: timed block 32, 512 blocks, L2 slices 1, banks 16
+Group 9: timed block 34, 512 blocks, L2 slices 1, banks 16
+Group 10: timed block 40, 512 blocks, L2 slices 1, banks 16
+Group 11: timed block 42, 512 blocks, L2 slices 1, banks 16
+Group 12: timed block 48, 512 blocks, L2 slices 1, banks 16
+Group 13: timed block 50, 512 blocks, L2 slices 1, banks 16
+Group 14: timed block 56, 512 blocks, L2 slices 1, banks 16
+Group 15: timed block 58, 512 blocks, L2 slices 1, banks 16
+Group 16: timed block 128, 512 blocks, L2 slices 1, banks 16
+Group 17: timed block 130, 512 blocks, L2 slices 1, banks 16
+Group 18: timed block 136, 512 blocks, L2 slices 1, banks 16
+Group 19: timed block 138, 512 blocks, L2 slices 1, banks 16
+Group 20: timed block 144, 512 blocks, L2 slices 1, banks 16
+Group 21: timed block 146, 512 blocks, L2 slices 1, banks 16
+Group 22: timed block 152, 512 blocks, L2 slices 1, banks 16
+Group 23: timed block 154, 512 blocks, L2 slices 1, banks 16
+Group 24: timed block 160, 512 blocks, L2 slices 1, banks 16
+Group 25: timed block 162, 512 blocks, L2 slices 1, banks 16
+Group 26: timed block 168, 512 blocks, L2 slices 1, banks 16
+Group 27: timed block 170, 512 blocks, L2 slices 1, banks 16
+Group 28: timed block 176, 512 blocks, L2 slices 1, banks 16
+Group 29: timed block 178, 512 blocks, L2 slices 1, banks 16
+Group 30: timed block 184, 512 blocks, L2 slices 1, banks 16
+Group 31: timed block 186, 512 blocks, L2 slices 1, banks 16
+Group 32: timed block 11937, 1 blocks, L2 slices 1, banks 1
+Group 33: timed block 11989, 1 blocks, L2 slices 1, banks 1

@@ -1,0 +1,7 @@
+GPU Clock Frequency: 2505 MHz
+timed block 0: physical address 0x3e8400000, FBPA 0, chip 1, channel 0, bank 0, row 16004, column 128, L2 unit 1, slice 2
+hammered block 6016: physical address 0x3e84bc000, FBPA 0, chip 1, channel 0, bank 0, row 16004, column 640, L2 unit 1, slice 2
+counting: ltc1s2:ltc2pm_ltc_lts_cmd_bottleneck_input_stalled,ltc2pm_ltc_lts_cmd_bottleneck_output_stalled fbpa0s1:0x1
+total time: 0
+sample loop: from 1796357451153041088 to 1796357451153939392 ns, 2250289 cycles, 39.1 cycles per iteration besides the access
+hammer loop: from 1796357451153041024 to 1796357451153741536 ns

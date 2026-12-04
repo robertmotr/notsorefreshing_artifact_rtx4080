@@ -1,0 +1,7 @@
+GPU Clock Frequency: 2505 MHz
+timed block 0: physical address 0x3e8400000, FBPA 0, chip 1, channel 0, bank 0, row 16004, column 128, L2 unit 1, slice 2
+hammered block 5890: physical address 0x3e84b8100, FBPA 0, chip 1, channel 0, bank 0, row 16004, column 512, L2 unit 1, slice 0
+counting: ltc1s2:ltc2pm_ltc_lts_rd_requests_received fbpa0s1:0x7
+total time: 0
+sample loop: from 1796357448018496896 to 1796357448018767680 ns, 678287 cycles, 39.1 cycles per iteration besides the access
+hammer loop: from 1796357448018496864 to 1796357448019193664 ns

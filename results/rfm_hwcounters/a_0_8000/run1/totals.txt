@@ -1,0 +1,16 @@
+41519 snapshots over 6.485 ms, 156 ns apart on average; 13 incomplete
+
+ltc1s2:ltc2pm_ltc_lts_cmd_bottleneck_input_stalled,ltc2pm_ltc_lts_cmd_bottleneck_output_stalled   total
+  signal                                                            FBP 0
+  clock cycles                                                   13911252
+  ltc1s2.ltc2pm_ltc_lts_cmd_bottleneck_input_stalled                    1
+  ltc1s2.ltc2pm_ltc_lts_cmd_bottleneck_output_stalled                  94
+
+fbpa0s1:0x1   total
+  signal                                                            FBP 0
+  clock cycles                                                   13911252
+  fbpa0s1.fbpa02pm_fb_dram_activates_subp1_subpmux                   1062
+  fbpa0s1.fbpa02pm_fb_actarb_activate_ch0_subp1_subpmux              1030
+  fbpa0s1.fbpa02pm_fb_actarb_activate_ch1_subp1_subpmux                32
+  fbpa0s1.fbpa02pm_fb_actarb_bank_hits_subp1_subpmux                   42
+  fbpa0s1.fbpa02pm_fb_actarb_skipcnt_expired_subp1_count_subpmux          0

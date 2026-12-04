@@ -89,10 +89,9 @@ __global__ void RFM_Timing(volatile uint32_t* BaseAddress,
     }
 }
 
-// [hwcounters] Writes what counter run 1 to 13 counts, the way hwcountersBegin() wants it (hwcounters.h).
-// Three perfmons see the timed block's traffic, and each counts one group of signals at a time:
-//   fbpa0       its DRAM controller. A group's number depends on the chip, and for some on the channel.
-//   fbpa0s<S>   the same controller, the chip's own perfmon.
+// [hwcounters] Writes what counter run 1 or 2 counts, the way hwcountersBegin() wants it (hwcounters.h).
+// Two perfmons see the timed block's traffic, and each counts one group of signals at a time:
+//   fbpa0s<S>   its DRAM controller, the memory chip's own perfmon.
 //   ltc<U>s<N>  the L2 cache slice it goes through (an FBP has two L2 units, so unit 1 is that FBP's ltc1).
 //               Its groups hold more than the twelve signals a perfmon can count, so they are picked by name.
 // `hwcounters list NAME` gives a signal's perfmon and group. A run counts on two perfmons: with three,
@@ -101,50 +100,21 @@ __global__ void RFM_Timing(volatile uint32_t* BaseAddress,
 bool counterSignals(int run, const amap_mapping_t* place, char* signals, size_t size)
 {
     unsigned S = place->uHwSubPartition;    // memory chip of the DRAM controller
-    unsigned P = place->uDramPseudoChannel; // half of that chip
     char slice[16];
     snprintf(slice, sizeof(slice), "ltc%us%u", (unsigned)(place->uHwLtc % 2), (unsigned)place->uLTCXbarSlice);
 
     switch(run)
     {
-    // first perfmon | second perfmon
-    case 1:  snprintf(signals, size, "fbpa0:0x39 fbpa0s%u:0x1", S); break;              // act_cmd, read_req, write_req            | dram_activates, actarb_activate, bank_hits
-    case 2:  snprintf(signals, size, "fbpa0:0xfc fbpa0s%u:0x%x", S, 0xf+P); break;      // rfm_debug                               | precharge, refreshes, refsb, blocking_cycles, noreq, soft_abr, stall_cmd
-    case 3:  snprintf(signals, size, "fbpa0:0x%x fbpa0s%u:0x8", 0x29+S, S); break;      // actarb_no_activate_*                    | rd_activates, wr_activates
-    case 4:  snprintf(signals, size, "fbpa0:0x%x fbpa0s%u:0x4", 0x23+S+2*P, S); break;  // activate_vc0, _vc1, subpackets_exceeded | bank_hit_top_of_queue
-    case 5:  snprintf(signals, size, "fbpa0:0x%x fbpa0s%u:0x9", 0x59+S, S); break;      // dramc_idle, actarb_idle                 | in_acpd, in_asr, in_pmacpd
-    case 6:  snprintf(signals, size, "fbpa0:0x%x fbpa0s%u:0xd", 0x35+S, S); break;      // dramc_banks                             | blocking_wract
-    case 7:  snprintf(signals, size, "fbpa0:0x%x fbpa0s%u:0x13", 0x46+S+2*P, S); break; // ac_wait, pr_wait                        | refsb_wait
-    case 8:  snprintf(signals, size, "fbpa0:0x%x fbpa0s%u:0x1b", 0x4c+S, S); break;     // rw_wait                                 | pending_refresh_ctr
-    case 9:  snprintf(signals, size, "fbpa0:0x%x fbpa0s%u:0x1", 0x71+S, S); break;      // refsb_bank_waiting_count                | dram_activates again, to compare with run 1
-    case 10: 
-        // reads the slice has outstanding at DRAM | dram_activates, to compare with the slice's reads
-        snprintf(signals, size, "%s:" L2 "rd_requests_received,"
-                 L2 "rd_requests_pending_div32[0]," L2 "rd_requests_pending_div32[1]," L2 "rd_requests_pending_div32[2],"
-                 L2 "rd_requests_pending_div32[3]," L2 "rd_requests_pending_div32[4]," L2 "rd_requests_pending_div32[5]"
+    case 1:
+        // The L2 slice: how often its command stage was stalled.
+        // The chip: dram_activates (one per read), actarb_activate per channel, bank_hits.
+        snprintf(signals, size, "%s:" L2 "cmd_bottleneck_input_stalled," L2 "cmd_bottleneck_output_stalled"
                  " fbpa0s%u:0x1", slice, S);
         break;
-    case 11: 
-        // how long DRAM took to return each read | the same
-        snprintf(signals, size, "%s:" L2 "rd_requests_received,"
-                 L2 "rdat_latency_128," L2 "rdat_latency_192," L2 "rdat_latency_256," L2 "rdat_latency_320," L2 "rdat_latency_384,"
-                 L2 "rdat_latency_448," L2 "rdat_latency_512," L2 "rdat_latency_576," L2 "rdat_latency_640," L2 "rdat_latency_high"
-                 " fbpa0s%u:0x1", slice, S);
-        break;
-    case 12: 
-        // the slice's request line to DRAM | is the controller's read queue empty
-        snprintf(signals, size, "%s:" L2 "ltc2fb_req_pvld," L2 "ltc2fb_req_prdy,"
-                 L2 "ltc2fb_clean_and_dirty_pvld," L2 "ltc2fb_clean_and_dirty_prdy," L2 "request_src_unit_niso,"
-                 L2 "cg_status[0]," L2 "cg_status[1]," L2 "cg_status[2]," L2 "iq_didt_level_throttle[0],"
-                 L2 "iq_didt_level_throttle[1]," L2 "iq_didt_level_throttle[2]," L2 "iq_didt_level_throttle[3]"
-                 " fbpa0s%u:0x7", slice, S);
-        break;
-    case 13: 
-        // requests at the slice, its command stage stalls | is the controller's read queue full
-        snprintf(signals, size, "%s:" L2 "request," L2 "request_active," L2 "hit," L2 "miss,"
-                 L2 "request_rd_op," L2 "request_wr_op," L2 "request_inval_op," L2 "request_membar_op,"
-                 L2 "cmd_bottleneck_active," L2 "cmd_bottleneck_input_stalled," L2 "cmd_bottleneck_output_stalled," L2 "unallocate"
-                 " fbpa0s%u:0x1c", slice, S);
+    case 2:
+        // The L2 slice: the reads it received (another group than the stalls, so another run).
+        // The chip: is the DRAM controller's read queue empty (rdbankq_*_empty).
+        snprintf(signals, size, "%s:" L2 "rd_requests_received fbpa0s%u:0x7", slice, S);
         break;
     default:
         return false;
@@ -226,7 +196,7 @@ int main(int argc, char *argv[])
     gpuErrchk(cudaMalloc((void **) &loopTimes,sizeof(loopTimes_host)));
     gpuErrchk(cudaMalloc((void **) &loopClocks,sizeof(loopClocks_host)));
 
-    // argv[3] is the counter run, 1 to 13 (counterSignals). Without it nothing is counted, librmspy.so is not
+    // argv[3] is the counter run, 1 or 2 (counterSignals). Without it nothing is counted, librmspy.so is not
     // needed and no extra file is written.
     bool counting = (argc > 3);
     if(counting)
@@ -255,7 +225,7 @@ int main(int argc, char *argv[])
                 options.uFbpMask = 1ULL << place.uHwFbpa; // count only on the FBP the timed block is on
                 if(!counterSignals(atoi(argv[3]), &place, signals, sizeof(signals)))
                 {
-                    printf("the counter run is a number from 1 to 13\n");
+                    printf("the counter run is 1 or 2\n");
                     return 1;
                 }
             }
