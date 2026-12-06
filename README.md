@@ -65,6 +65,7 @@ GPU_TOOLS=../nv_gpu_tools ./run_counters.sh 680     # the conflict threshold, as
 Then it decodes block 0 and the blocks of `rfm_times.txt` with `amap` from nv_gpu_tools (`amap_blocks.txt`) and draws:
 
 - `graph_scripts/plot_counters.py`: `counters_run1.png` and `counters_run2.png`. Block 0's access time per sample on top, as in the paper's Figure 5, and that run's counters below on the same sample axis. Events are drawn per µs of the sample and states as % of the sample's time, so that a long sample does not look busier; every row has the same y axis in (a), (b) and (c).
+- `graph_scripts/plot_waiting.py`: `waiting.png`. Nine slow samples of (c) on a time axis: block 0's access time on top, each step as wide as that read lasted, and below it the activate counter of run 1 as it was recorded, one step per snapshot (about 160 ns), with nothing summed per sample. A bank that takes no activates would read 0 for the width of a step.
 - `graph_scripts/plot_rfm_times_layout.py`: `rfm_times_layout.png` and `rfm_times_layout.csv`. The bars of `rfm_times.png`, coloured by L2 slice, with amap's decode of each block (memory controller, L2 unit and slice, chip, channel, bank, row, column) in a grid under its bar.
 
 ## Stall groups

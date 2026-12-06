@@ -50,4 +50,5 @@ BASE=$(sed -n 's/^timed block 0: physical address \(0x[0-9a-f]*\),.*/\1/p' "$OUT
 "$GPU_TOOLS/build/amap" $(for block in 0 $(awk '{print $1}' "$OUT/rfm_times.txt"); do printf "0x%x " $((BASE + 128 * block)); done) > "$OUT/amap_blocks.txt"
 
 python3 graph_scripts/plot_counters.py "$OUT"
+python3 graph_scripts/plot_waiting.py "$OUT"
 python3 graph_scripts/plot_rfm_times_layout.py "$OUT"

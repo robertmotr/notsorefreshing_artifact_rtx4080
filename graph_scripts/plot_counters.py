@@ -7,7 +7,7 @@
 # (RFM_Leakage_sample_times.txt). A snapshot that straddles a sample boundary is split between the two samples
 # by time, so a value can be off by one snapshot (about 150 ns). Samples last from 0.2 to 4.5 us, so a count per
 # sample would grow with the sample's length: events are drawn per us of the sample, states as % of the sample's
-# time. Every row has the same y axis in every column.
+# time. Every row has the same y axis in every column, except block 0's access time in (a) and (b), as in Figure 5.
 import csv
 import glob
 import os
@@ -117,7 +117,7 @@ for run in range(1, len(glob.glob(os.path.join(experiments[0], "run*"))) + 1):
             middle = int(data["hammer_end_sample"])
             columns_to_draw.append((letter, block, data, max(0, middle - 20), min(len(data["access"]), middle + 15)))
 
-    figure, axes = plt.subplots(len(panels) + 1, len(columns_to_draw), sharex="col", sharey="row", squeeze=False,
+    figure, axes = plt.subplots(len(panels) + 1, len(columns_to_draw), sharex="col", squeeze=False,
                                 figsize=(1.8 + 5.4 * len(columns_to_draw), 2.9 + 1.9 * len(panels)),
                                 gridspec_kw={"height_ratios": [1.4] + [1] * len(panels)})
     highest = np.zeros(len(panels) + 1)     # per row, so that every column has the same y axis from 0
@@ -127,7 +127,8 @@ for run in range(1, len(glob.glob(os.path.join(experiments[0], "run*"))) + 1):
         zoomed = (last - first) < len(data["access"])
         top = axes[0][column]
         draw(top, data["access"], first, last)
-        highest[0] = max(highest[0], data["access"][first:last].max())
+        if letter == "c":
+            highest[0] = max(highest[0], data["access"][first:last].max())
         top.set_title(f"({letter}) block {block} hammered" + (f", samples {first} to {last - 1}" if zoomed else ""),
                       loc="left", fontsize=9)
         if column == 0:
@@ -145,22 +146,24 @@ for run in range(1, len(glob.glob(os.path.join(experiments[0], "run*"))) + 1):
             draw(axis, values, first, last)
             highest[row] = max(highest[row], values[first:last].max())
             short = name.replace("fbpa02pm_", "").replace("_subpmux", "").replace("ltc2pm_ltc_lts_", "")
+            if unit == "% busy":        # drawn as 100% minus the counter, so the title says so
+                short = f"100% - {short}"
             axis.set_title(f"{perfmon.split(':')[1]}  {short}", loc="left", fontsize=7, pad=2)    # the counter's name
             if column == 0:
                 axis.set_ylabel(shows, **LEFT_LABEL)
             if "activate" in name:      # the average, while the hammer loop runs and after it ended
                 texts = []
-                for (a, b, rate), when in zip(averages(data, perfmon, signal_column),
-                                              ("while the hammer loop runs", "after it ended")):
-                    if min(b, last - 1) > max(a, first):      # the steps of samples a .. b-1 that are shown
-                        axis.hlines(rate, max(a, first), min(b, last - 1), color=TEXT, linewidth=1.3)
-                    texts.append(f"average {when}: {rate:.1f} per µs (samples {a} to {b - 1})")
+                for (_, _, rate), when in zip(averages(data, perfmon, signal_column),
+                                              ("during hammer loop", "after hammer loop")):
+                    texts.append(f"average {when}: {rate:.1f} per µs")
                 axis.text(0.02, 0.97, "\n".join(texts), transform=axis.transAxes, va="top", fontsize=7.5,
                           bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.5}, zorder=3)
                 headroom[row] = 1.6     # room for that text above the line
         axes[-1][column].set_xlabel("Samples")
     for row, top_value in enumerate(highest):
-        axes[row][0].set_ylim(-0.04 * top_value, headroom[row] * max(top_value, 1e-9))
+        for axis, (letter, *_) in zip(axes[row], columns_to_draw):
+            if row > 0 or letter == "c":
+                axis.set_ylim(-0.04 * top_value, headroom[row] * max(top_value, 1e-9))
     figure.tight_layout()
     figure.savefig(os.path.join(results, f"counters_run{run}.png"), dpi=110)
     plt.close(figure)

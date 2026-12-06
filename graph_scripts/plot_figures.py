@@ -61,7 +61,7 @@ hammered, means = np.loadtxt(os.path.join(folder, "rfm_times.txt"), unpack=True,
 fig, ax = plt.subplots(figsize=(11, 3.4))
 ax.bar([str(int(block)) for block in hammered], means, color=BLUE, width=0.7)
 ax.axhline(3000, color=GREY, linestyle="--", linewidth=1)
-ax.text(-0.4, 3050, "artifact's limit: 3000", ha="left", va="bottom", color=GREY)
+ax.text(-0.4, 3050, "paper suggests >3000 cycles is RFM blocking", ha="left", va="bottom", color=GREY)
 ax.tick_params(axis="x", rotation=90)
 ax.set_xlabel("Hammered block (128-byte block number inside the 2 MB page)")
 ax.set_ylabel("Mean access time of block 0, clock cycles")
