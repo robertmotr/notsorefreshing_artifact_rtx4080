@@ -4,7 +4,8 @@
 
 1. `LastPagesEvaluaiton` finds the blocks that share a DRAM bank with block 0, then hammers each one while timing block 0.
 2. `RFM_leakage <timed block> <hammered block>` records the 1000 access times that Figure 5 plots.
-3. `stall_groups` sorts every block of the page into groups of blocks that stall each other. `stall_groups_amap` also writes where each block is in the memory chips.
+3. `stall_groups` sorts every block of the page into groups of blocks that stall each other. 
+4. `stall_groups_amap` also writes where each block is in the memory chips.
 
 Every script writes into its own folder under `results/`:
 
@@ -67,6 +68,7 @@ Then it decodes block 0 and the blocks of `rfm_times.txt` with `amap` from nv_gp
 - `graph_scripts/plot_counters.py`: `counters_run1.png` and `counters_run2.png`. Block 0's access time per sample on top, as in the paper's Figure 5, and that run's counters below on the same sample axis. Events are drawn per µs of the sample and states as % of the sample's time, so that a long sample does not look busier; every row has the same y axis in (a), (b) and (c).
 - `graph_scripts/plot_waiting.py`: `waiting.png`. Nine slow samples of (c) on a time axis: block 0's access time on top, each step as wide as that read lasted, and below it the activate counter of run 1 as it was recorded, one step per snapshot (about 160 ns), with nothing summed per sample. A bank that takes no activates would read 0 for the width of a step.
 - `graph_scripts/plot_rfm_times_layout.py`: `rfm_times_layout.png` and `rfm_times_layout.csv`. The bars of `rfm_times.png`, coloured by L2 slice, with amap's decode of each block (memory controller, L2 unit and slice, chip, channel, bank, row, column) in a grid under its bar.
+- `graph_scripts/separate_graphs.py`: not run by the script. `python3 graph_scripts/separate_graphs.py` draws the figures of `plot_counters.py` and `plot_waiting.py` again in pieces that fit on a slide, into `results/rfm_hwcounters_slides/`: per counter run and kind of counter one file with (a), (b), (c) (`run1_activates.png`, `run1_l2_stalled.png`, `run2_l2_reads.png`, `run2_read_queue.png`) and one with the zoomed (c) alone (`..._zoom.png`), on the same axes as in `counters_run1.png` and `counters_run2.png`; and a `waiting.png` with block 0's access time over all samples of (c) on the left and the figure of `plot_waiting.py` on the right.
 
 ## Stall groups
 

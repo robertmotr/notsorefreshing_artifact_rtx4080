@@ -19,7 +19,6 @@ import matplotlib
 matplotlib.use("Agg")  # only writes PNG files, so no display is needed
 import matplotlib.pyplot as plt
 
-results = sys.argv[1] if len(sys.argv) > 1 else "results/rfm_hwcounters"
 # The signals drawn: how ("per us" for events, "%" for states, "% busy" for an "empty" state, drawn as not
 # empty), and what the y axis shows, written once on the far left of the row. {P} is block 0's channel.
 SIGNALS = {"fb_actarb_activate_ch{P}_subp": ("per us", "activates per µs\nduring the sample"),
@@ -98,37 +97,49 @@ def draw(axis, values, first, last):
     axis.tick_params(labelbottom=True, labelleft=True, labelsize=7)    # numbers on every graph
 
 
-experiments = sorted(glob.glob(os.path.join(results, "[abc]_0_*")))
-for run in range(1, len(glob.glob(os.path.join(experiments[0], "run*"))) + 1):
+def counter_runs(results):
+    """The numbers of the counter runs in a results folder: 1, 2, ..."""
+    first_experiment = sorted(glob.glob(os.path.join(results, "[abc]_0_*")))[0]
+    return range(1, len(glob.glob(os.path.join(first_experiment, "run*"))) + 1)
+
+
+def read_counter_run(results, run):
+    """One counter run of every experiment. Returns three lists: the signals of this run that are in SIGNALS, as
+    (perfmon, name, column, unit, what the y axis shows); the whole columns, one per experiment; and the zoomed
+    columns, one per experiment whose hammer loop ends inside the samples, on the samples around that end.
+    A column is (letter, block, data, first sample, last sample)."""
+    experiments = sorted(glob.glob(os.path.join(results, "[abc]_0_*")))
     runs = [read_run(os.path.join(experiment, f"run{run}")) for experiment in experiments]
-    # the signals of this run that are in SIGNALS: (perfmon, name, column, unit, what the y axis shows)
     panels = [(perfmon, name, column, unit, shows) for perfmon, counted in runs[0]["perfmons"].items()
               for column, name in enumerate(counted["names"])
               for key, (unit, shows) in SIGNALS.items() if key.format(P=runs[0]["channel"]) in name]
-
-    # One column per experiment, and one more that zooms in on the samples around the end of the
-    # hammer loop wherever that end lies inside the samples: (letter, block, data, first sample, last sample).
-    columns_to_draw = []
+    whole, zoomed = [], []
     for experiment, data in zip(experiments, runs):
         letter, _, block = os.path.basename(experiment).split("_")
-        columns_to_draw.append((letter, block, data, 0, len(data["access"])))
-    for letter, block, data, _, _ in list(columns_to_draw):
+        whole.append((letter, block, data, 0, len(data["access"])))
         if not np.isnan(data["hammer_end_sample"]):
             middle = int(data["hammer_end_sample"])
-            columns_to_draw.append((letter, block, data, max(0, middle - 20), min(len(data["access"]), middle + 15)))
+            zoomed.append((letter, block, data, max(0, middle - 20), min(len(data["access"]), middle + 15)))
+    return panels, whole, zoomed
 
+
+def draw_figure(panels, columns_to_draw, whole, path):
+    """Writes one figure: a column per entry of columns_to_draw, with block 0's access time on top and a row per
+    signal of panels below it. The y axes come from the whole columns, also when only some of them or only
+    zoomed columns are drawn, so that figures drawn apart (separate_graphs.py) share their axes."""
     figure, axes = plt.subplots(len(panels) + 1, len(columns_to_draw), sharex="col", squeeze=False,
                                 figsize=(1.8 + 5.4 * len(columns_to_draw), 2.9 + 1.9 * len(panels)),
                                 gridspec_kw={"height_ratios": [1.4] + [1] * len(panels)})
-    highest = np.zeros(len(panels) + 1)     # per row, so that every column has the same y axis from 0
+    # per row, so that every column has the same y axis from 0
+    highest = [max((data["access"].max() for letter, _, data, _, _ in whole if letter == "c"), default=0)]
+    highest += [max(value_of(data, perfmon, signal_column, unit).max() for _, _, data, _, _ in whole)
+                for perfmon, _, signal_column, unit, _ in panels]
     headroom = np.full(len(panels) + 1, 1.1)
 
     for column, (letter, block, data, first, last) in enumerate(columns_to_draw):
         zoomed = (last - first) < len(data["access"])
         top = axes[0][column]
         draw(top, data["access"], first, last)
-        if letter == "c":
-            highest[0] = max(highest[0], data["access"][first:last].max())
         top.set_title(f"({letter}) block {block} hammered" + (f", samples {first} to {last - 1}" if zoomed else ""),
                       loc="left", fontsize=9)
         if column == 0:
@@ -144,7 +155,6 @@ for run in range(1, len(glob.glob(os.path.join(experiments[0], "run*"))) + 1):
             axis = axes[row][column]
             values = value_of(data, perfmon, signal_column, unit)
             draw(axis, values, first, last)
-            highest[row] = max(highest[row], values[first:last].max())
             short = name.replace("fbpa02pm_", "").replace("_subpmux", "").replace("ltc2pm_ltc_lts_", "")
             if unit == "% busy":        # drawn as 100% minus the counter, so the title says so
                 short = f"100% - {short}"
@@ -165,5 +175,12 @@ for run in range(1, len(glob.glob(os.path.join(experiments[0], "run*"))) + 1):
             if row > 0 or letter == "c":
                 axis.set_ylim(-0.04 * top_value, headroom[row] * max(top_value, 1e-9))
     figure.tight_layout()
-    figure.savefig(os.path.join(results, f"counters_run{run}.png"), dpi=110)
+    figure.savefig(path, dpi=110)
     plt.close(figure)
+
+
+if __name__ == "__main__":
+    results = sys.argv[1] if len(sys.argv) > 1 else "results/rfm_hwcounters"
+    for run in counter_runs(results):
+        panels, whole, zoomed = read_counter_run(results, run)
+        draw_figure(panels, whole + zoomed, whole, os.path.join(results, f"counters_run{run}.png"))
