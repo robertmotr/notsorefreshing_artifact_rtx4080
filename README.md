@@ -6,7 +6,7 @@
     - Make sure the open-gpu-kernel-modules submodule in the GPU tools repo is pinned to a commit for your driver version
         - ABI may break, stuff may change, who knows what might happen. Also theres a comment about removing the `.offset` field that returns the physical address in the kernel driver or setting it to zero, so the ioctl trick might be patched in the future.
     - Run `make` inside the GPU tools repo to build the libraries that this artifact links against
-- Just run `make`
+- Just run `make` inside the artifact directory to build the artifacts against the gpu tools
 
 ## Running/reproducing our results:
 Run these scripts which emit results into `results/`:
